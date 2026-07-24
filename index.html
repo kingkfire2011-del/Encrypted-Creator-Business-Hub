@@ -3,36 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Encrypted Creator Business Hub — Placeholder</title>
-  <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0b1220;color:#e6eef8}
-    .card{max-width:760px;padding:28px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));box-shadow:0 6px 30px rgba(2,6,23,0.6)}
-    a{color:#9bd1ff}
-    pre{white-space:pre-wrap}
-  </style>
+  <title>Encrypted Creator Business Hub</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Encrypted Creator Business Hub</h1>
-    <p>This repository currently had no site files. I added this temporary placeholder index.html so the Pages site is viewable while you provide or confirm the real app files.</p>
+  <main class="container">
+    <header>
+      <h1>Encrypted Creator Business Hub</h1>
+      <p class="tag">Create and share encrypted business contact cards — client-side only.</p>
+    </header>
 
-    <p>What I added:</p>
-    <ul>
-      <li><strong>index.html</strong> — this static placeholder page</li>
-      <li><strong>README.md</strong> — updated with a short note (did not overwrite any existing content)</li>
-    </ul>
+    <section class="card">
+      <label>Name<input id="name" placeholder="Full name"></label>
+      <label>Title / Role<input id="title" placeholder="Role or title"></label>
+      <label>Email<input id="email" placeholder="you@example.com"></label>
+      <label>Website<input id="website" placeholder="https://... (optional)"></label>
 
-    <p>Next steps you can take:</p>
-    <ol>
-      <li>Replace these files by pushing your real app files to <code>main</code>.</li>
-      <li>If your app needs building (React/Vue/etc.), push the build output (static files) to the repo or configure a Pages workflow to build on publish.</li>
-    </ol>
+      <label>Password (for encryption)<input id="password" type="password" placeholder="Choose a password"></label>
 
-    <p>Repo page: <a href="https://github.com/kingkfire2011-del/Encrypted-Creator-Business-Hub">kingkfire2011-del/Encrypted-Creator-Business-Hub</a></p>
-    <p>Site URL (may take a minute to update): <a href="https://kingkfire2011-del.github.io/Encrypted-Creator-Business-Hub/">https://kingkfire2011-del.github.io/Encrypted-Creator-Business-Hub/</a></p>
+      <div class="buttons">
+        <button id="encrypt">Encrypt & Generate Payload</button>
+        <button id="decrypt">Decrypt Payload</button>
+      </div>
 
-    <hr>
-    <small>Committed by GitHub Copilot on your request.</small>
+      <label>Payload (copy/share / paste to decrypt)<textarea id="payload" rows="4" placeholder="Encrypted payload will appear here"></textarea></label>
+
+      <div class="actions">
+        <input id="fileInput" type="file" accept="text/plain" hidden>
+        <button id="download">Download Payload</button>
+        <button id="upload">Load from File</button>
+        <button id="clear">Clear</button>
+      </div>
+
+      <details>
+        <summary>About</summary>
+        <p>This is a client-side demo that encrypts the contact fields using Web Crypto (AES-GCM). Passwords and keys never leave your browser.</p>
+      </details>
+    </section>
+
+    <footer>
+      <small>Committed by GitHub Copilot at your request — replace or extend this app as you like.</small>
+    </footer>
   </main>
+
+  <script src="/js/app.js"></script>
 </body>
 </html>
